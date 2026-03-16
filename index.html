@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Password Strength Checker</title>
+        <style>
+            #result{
+                margin-top: 12px;
+                font-size: 16px;
+                font-weight: 600;
+            }
+            .ok {color: green;}
+            .warn {color: orange;}
+            .bad {color: red;}
+            .muted {color: #666;}
+            .bar-wrap{
+                width: 300px;
+                height: 10px;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                overflow: hidden;
+                margin-top: 10px;
+            }
+            .bar{
+                height: 100%;
+                width: 0%;
+                background: #ccc;
+                transition: width 0.3s;
+            }
+            .bar.ok{background: green;}
+            .bar.warn{background: orange;}
+            .bar.bad{background: red;}
+            .good { color: #1f7a1f;}
+            .strong { color: #0b5;}
+            .bar.good { background: #1f7a1f;}
+            .bar.strong { background: #0b5;}
+            
+            #msg {
+                margin-top: 6px;
+                font-size: 14px;
+                color: #666;
+            }
+        </style>
+    </head>
+    <body>
+        <h2>Password Strength Checker</h2>
+        <p>Check how strong your password is</p>
+        <form autocomplete="off">
+            <input id="pw" 
+            name="new-password"
+            type="password" 
+            placeholder="Enter password"
+            autocomplete="new-password"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            />
+            <button type="button" onclick="check()">Check</button>
+        </form>
+        <div id="result" class="muted"></div>
+
+        <div class="bar-wrap">
+            <div id="bar" class="bar"></div>
+        </div>
+
+        <ul id="reasons"></ul>
+        <ul id="tips"></ul>
+
+        <hr />
+
+        <input id="newPw"  placeholder="Add weak password" />
+        <button id="addBtn" type="button">Add</button>
+        <button id="resetBtn" type="button">Reset</button>
+        <div id="msg"></div>
+        
+        <ul id="weakListView"></ul>
+
+        <script src="app.js"></script>
+    </body>
+</html>
